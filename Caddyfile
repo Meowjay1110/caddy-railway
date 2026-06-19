@@ -8,7 +8,7 @@
     auto_https off
 }
 
-matrix.meowjay.cc {
+:8080 {
     handle /app* {
         reverse_proxy cinny:80
     }
