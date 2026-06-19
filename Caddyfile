@@ -3,7 +3,16 @@
 # Edit this file according to your needs.
 
 # Remember, Railway terminates TLS before it gets to Caddy.
-:8080
 
-root /www
-file_server
+{
+    auto_https off
+}
+
+matrix.meowjay.cc {
+    handle /app* {
+        reverse_proxy cinny:80
+    }
+    handle {
+        reverse_proxy continuwuity:8008
+    }
+}
