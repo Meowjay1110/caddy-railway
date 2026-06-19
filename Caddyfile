@@ -11,6 +11,7 @@
 :8080 {
     handle /app* {
         reverse_proxy cinny:80
+        try_files {path} / index.html
     }
     handle {
         reverse_proxy continuwuity:8008
